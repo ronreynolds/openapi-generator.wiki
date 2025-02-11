@@ -1,0 +1,1 @@
+the purpose of this wiki is to document findings regarding the openapi-generator project, both to share with others and also so i don't have to remember everything. :)
