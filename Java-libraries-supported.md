@@ -14,7 +14,7 @@ based on:
 | [helidon](https://helidon.io/) (client and server) | Jackson or JSONB | `mp` and `se` versions; `se` contains `ApiClient`, `mp` does not; both have **unused** `JavaTimeFormatter` :shrug: |
 | [jersey2](https://jersey.github.io/) | Jackson | 20 mustaches + auth dir; `ApiClient extends JavaTimeFormatter` |
 | [jersey3](https://jersey.github.io/) | Jackson | 21 mustaches + auth dir; `ApiClient extends JavaTimeFormatter` |
-| [micronaut](https://micronaut.io/) (client and server) | no JSON dependencies in client code | very minimal |
+| [micronaut](https://micronaut.io/) (client and server) **DEPRECATED** (in favor of Micronaut's own code-gen plugin) | no JSON dependencies in client code | very minimal |
 | [microprofile](https://microprofile.io/) | Jackson (maybe GSON) | 35 mustaches; no `ApiClient` at all |
 | [native](https://openjdk.org/groups/net/httpclient/intro.html) | GSON or Jackson (tho only Jackson is listed in pom) | 23 mustaches; no `JavaTimeFormatter` |
 | [okhttp-gson](https://square.github.io/okhttp/) | GSON | 24 mustaches + auth dir; no `JavaTimeFormatter` |
