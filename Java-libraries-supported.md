@@ -16,7 +16,7 @@ based on:
 | [jersey3](https://jersey.github.io/) | Jackson | 21 mustaches + auth dir; `ApiClient extends JavaTimeFormatter` |
 | [micronaut](https://micronaut.io/) (client and server) | no JSON dependencies in client code | very minimal |
 | [microprofile](https://microprofile.io/) | Jackson (maybe GSON) | 35 mustaches; no `ApiClient` at all |
-| [native](https://openjdk.org/groups/net/httpclient/intro.html) | GSON or Jackson (tho only Jackson is listed in pom) |  |
+| [native](https://openjdk.org/groups/net/httpclient/intro.html) | GSON or Jackson (tho only Jackson is listed in pom) | 23 mustaches; no `JavaTimeFormatter` |
 | [okhttp-gson](https://square.github.io/okhttp/) | GSON | 24 mustaches + auth dir; no `JavaTimeFormatter` |
 | [rest-assured](https://rest-assured.io/) | GSON or Jackson | 12 mustaches; no `JavaTimeFormatter` |
 | [restclient](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) | Jackson | 6 mustaches + auth dir; `ApiClient extends JavaTimeFormatter` |
