@@ -2,6 +2,8 @@
   * this provides a mechanism for code-gen using code to specify the settings of the default (typically only) ApiClient
   * this also provides a mechanism for using code to subclass ApiClient to extend its behavior (beyond just the pluggable request/response handlers)
 * move static util methods out of ApiClient and into a static util class
+* make generated library-specific code more consistent across libraries
+  * in particular interested in java-native generated code
   * ApiClient varies by library; possibly we can find a "best" version and use that across all java libraries
   * much has been done by customizing via mustache files to avoid potentially impacting other libraries' generated code
   * unfortunately this means that every library generates a different framework; sometimes DRASTICALLY different, which makes it difficult for using-code to change libraries without impact
