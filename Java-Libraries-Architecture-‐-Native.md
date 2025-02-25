@@ -43,9 +43,45 @@
   * +setConnectTimeout(Duration): ApiClient
   * +getConnectTimeout(): Duration
 
-## ApiException
-## ApiResponse
+## ApiException extends Exception (too many ctors; could use a builder)
+* fields
+  * <ins>-serialVersionUID: long = 1</ins> (ancestor is Serializable)
+  * -code: int
+  * -responseHeaders: HttpHeaders
+  * -responseBody: String
+* methods
+  * +ApiException()
+  * +ApiException(Throwable)
+  * +ApiException(String)
+  * +ApiException(String, Throwable, int, HttpHeaders, String)
+  * +ApiException(String, int, HttpHeaders, String)
+  * +ApiException(String, Throwable, int, HttpHeaders)
+  * +ApiException(int, HttpHeaders, String)
+  * +ApiException(int, String)
+  * +ApiException(int, String, HttpHeaders, String)
+  * +getCode(): int
+  * +getResponseHeaders(): HttpHeaders
+  * +getResponseBody(): String
+
+## ApiResponse< T>
+* fields (could all be final)
+  * -statusCode: int
+  * -headers: Map< String, List< String>>
+  * -data: T
+* methods
+  * +ApiResponse(int, Map<String, List<String>>)
+  * +ApiResponse(int, Map<String, List<String>>, T)
+  * +getStatusCode(): int
+  * +getHeaders(): Map< String, List< String>> (exposes mutable Map)
+  * +getData(): T
+
 ## Configuration
+* fields
+  * <ins>+VERSION: String = "2.0.0"</ins> (final)
+  * <ins>-defaultApiClient: ApiClient = new ApiClient</ins>
+* methods
+  * <ins>+getDefaultApiClient(): ApiClient</ins>
+  * <ins>+setDefaultApiClient(ApiClient): void</ins>
 
 ## JSON
 * fields
