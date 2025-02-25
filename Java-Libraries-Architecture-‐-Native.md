@@ -46,11 +46,76 @@
 ## ApiException
 ## ApiResponse
 ## Configuration
+
 ## JSON
-## Pair
-## RFC3339DateFormat
-## ServerConfiguration
-## ServerVariable
+* fields
+  * <ins>-json: JSON = new JSON()</ins> (pseudo-singleton; non-final)
+  * <ins>-modelDiscriminators: Map< Class< ?>, ClassDiscriminatorMapping></ins>
+  * <ins>-modelDescendants: Map< Class< ?>, Map<String, Class<?>>></ins>
+  * -mapper: ObjectMapper (could be final)
+* methods
+  * <ins>+registerDiscriminator(Class< ?>, String, Map< String, Class< ?>>): void</ins>
+  * <ins>+registerDescendants(Class< ?>, Map< String, Class< ?>> descendants): void</ins>
+  * <ins>+getDefault(): JSON</ins>
+  * <ins>+setDefault(JSON): void</ins>
+  * <ins>+getClassForElement(JsonNode, Class< ?>): Class< ?></ins>
+  * <ins>+isInstanceOf(Class< ?>, Object, Set< Class< ?>>): boolean
+  * +JSON()
+  * +setDateFormat(DateFormat): void
+  * +getMapper(): ObjectMapper
+
+### JSON.ClassDiscriminatorMapping (private static inner-class)
+* fields
+  * modelClass: Class< ?>
+  * discriminatorName: String
+  * discriminatorMappings: Map< String, Class< ?>>
+* methods
+  * ClassDiscriminatorMapping(Class< ?> cls, String propertyName, Map<String, Class< ?>> mappings) 
+  * getDiscriminatorPropertyName(): String
+  * getDiscriminatorValue(JsonNode): String
+  * getClassForElement(JsonNode, Set< Class< ?>>): Class< ?>
+
+## Pair (not in google-style)
+* fields
+  * -name: String = "" (could be final; only ctor calls set)
+  * -value: String = "" (could be final; only ctor calls set)
+* methods
+  * +Pair(String, String)
+  * +getName(): String
+  * +getValue(): String
+  * -setName(String): void
+  * -setValue(String): void
+  * -isValidString(String): boolean
+
+## RFC3339DateFormat extends DateFormat
+* fields
+  * <ins>-serialVersionUID: long = 1</ins> (final) (because ancestor class is Serializable)
+  * <ins>-TIMEZONE_Z: TimeZone = TimeZone.getTimeZone("UTC")</ins> (final)
+  * -fmt: StdDateFormat (final)
+* methods
+  * +RFC3339DateFormat()
+  * +parse(String): Date
+  * +parse(String, ParsePosition): Date
+  * +format(Date, StringBuffer, FieldPosition): StringBuffer
+  * +clone(): Object (because ancestor class is Cloneable)
+
+## ServerConfiguration (not in google-style)
+* fields (all public non-final!)
+  * +URL: String
+  * +description: String
+  * +variables: Map< String, ServerVariable>
+* methods
+  * +ServerConfiguration(String, String, Map< String, ServerVariable>)
+  * +URL(Map< String,String>): String
+  * +URL(): String
+
+## ServerVariable (not in google-style)
+* fields (all public non-final!)
+  * +description: String
+  * +defaultValue: String
+  * +enumValues: HashSet< String> = null
+* methods
+  * +ServerVariable(String, String, HashSet< String>)
 
 # api-package
 ## *Domain*Api
