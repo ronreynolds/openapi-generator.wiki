@@ -138,7 +138,7 @@
 
 ### Pair (not in google-style) (same as java-native)
 * fields
-    * -name: String = "" (could be final; only ctor calls set)
+    * -name: String = "" (could be final; only ctor calls set)[https://github.com/OpenAPITools/openapi-generator/pull/20743]
     * -value: String = "" (could be final; only ctor calls set)
 * methods
     * +Pair(String, String)
@@ -236,7 +236,7 @@
     * -scheme: String (final) (e.g., "Bearer"; why does this even support different schemes?  "Bearer" is in the class name)
     * -tokenSupplier: Supplier< String>
 * methods
-    * <ins>-upperCaseBearer(String): String</ins> (called every time in applyToParams; should be moved to ctor)
+    * <ins>-upperCaseBearer(String): String</ins> (called every time in applyToParams; should be moved to ctor)[https://github.com/OpenAPITools/openapi-generator/pull/20743]
     * +HttpBearerAuth(String scheme)
     * +getBearerToken(): String
     * +setBearerToken(String): void
