@@ -7,7 +7,7 @@ the purpose of this wiki is to collect together investigations into architecture
 * [[jersey2|Java-Libraries-Architecture-‐-jersey2]]
 * [[jersey3|Java-Libraries-Architecture-‐-jersey3]]
 * [[microprofile|Java-Libraries-Architecture-‐-microprofile]]
-* [[native|Java-Libraries-Architecture-‐-Native]]
+* [[native|Java-Libraries-Architecture-‐-native]]
 * [[okhttp-gson|Java-Libraries-Architecture-‐-okhttp-gson]]
 * [[rest-assured|Java-Libraries-Architecture-‐-rest-assured]]
 * [[restclient|Java-Libraries-Architecture-‐-restclient]]
