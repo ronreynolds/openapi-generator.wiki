@@ -186,3 +186,94 @@
   * <ins>+join(String[], String): String</ins>
   * <ins>+join(Collection< String>, String): String</ins>
 
+# api-package
+## *Domain*Api extends BaseApi
+* fields
+    * *none*
+* methods
+    * *Domain*Api()
+    * *Domain*Api(ApiClient)
+    * +invokeAPI(String, String, Object, TypeReference< T>, Map< String, String>): T
+    * +*operation*(*operation-input*): Response-Type
+    * +*operation*(*operation-input*, additionalHeaders: Map< String,String>): Response-Type
+
+# auth-package (nothing here should be library-specific)
+## ApiKeyAuth implements Authentication
+* fields
+    * -location: String (final) 
+    * -paramName: String (final)
+    * -apiKey: String
+    * -apiKeyPrefix: String
+* methods
+    * +ApiKeyAuth(String, String)
+    * +getLocation(): String
+    * +getParamName(): String
+    * +getApiKey(): String
+    * +setApiKey(String): void
+    * +getApiKeyPrefix(): String
+    * +setApiKeyPrefix(String): void
+    * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
+
+## Authentication (interface)
+* fields
+  * *none*
+* methods
+    * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
+
+## HttpBasicAuth
+* fields
+    * -username: String
+    * -password: String
+* methods
+    * +getUsername(): String
+    * +setUsername(String): void
+    * +getPassword(): String
+    * +setPassword(String): void
+    * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
+
+## HttpBearerAuth
+* fields
+    * -scheme: String (final) (e.g., "Bearer"; why does this even support different schemes?  "Bearer" is in the class name)
+    * -tokenSupplier: Supplier< String>
+* methods
+    * <ins>-upperCaseBearer(String): String</ins> (called every time in applyToParams; should be moved to ctor)
+    * +HttpBearerAuth(String scheme)
+    * +getBearerToken(): String
+    * +setBearerToken(String): void
+    * +setBearerToken(Supplier< String>): void
+    * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
+  
+## OAuth implements Authentication
+* fields
+    * -accessToken: String
+* methods
+  * +getAccessToken(): String
+  * +setAccessToken(String): void
+  * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
+
+## OAuthFlow (enum) ("OAuth flows that are supported by this client")
+* fields (all final)
+  * <ins>ACCESS_CODE</ins>
+  * <ins>IMPLICIT</ins>
+  * <ins>PASSWORD</ins>
+  * <ins>APPLICATION</ins>
+* methods
+  * *none*
+
+# model-package
+## *Model-Type* (VERY much like java-native version except in `toUrlQueryString(String)`)
+* fields
+    * -field-name: Field-Type
+* methods
+    * +*Model-Type*()
+    * +*field-name*get(): Field-Type
+    * +*field-name*set(Field-Type): void
+    * +*field-name*(Field-Type): _Type_ (for fluent set chaining)
+    * +equals(Object): boolean
+    * +hashCode(): int
+    * +toString(): String
+    * -toIndentedString(Object): String (could be static)
+    * +toUrlQueryString(): String
+    * +toUrlQueryString(prefix: String): String
+        * uses `URLEncoder.encode(String.valueOf(...), "UTF-8").replaceAll("\\+", "%20")` is used directly` rather than `ApiClient.valueToString()` (should be moved to URL-util or at minimum use `StandardCharsets.UTF_8` and avoid all those try-catchs)
+
