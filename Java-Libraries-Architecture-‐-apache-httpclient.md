@@ -1,6 +1,6 @@
 (as of 2025-02-26)
-# invoker-package
-## ApiClient extends JavaTimeFormatter
+## invoker-package
+### ApiClient extends JavaTimeFormatter
 * fields
     * <ins>-bodyMethods: List<String> = Arrays.asList("POST", "PUT", "DELETE", "PATCH")</ins> (should be Set; technically ALL methods can have bodies?)
     * -defaultHeaderMap: Map< String, String>
@@ -83,7 +83,7 @@
     * -buildUrl(String, List< Pair>, List< Pair>, String): String
     * -updateParamsForAuth(String[], List< Pair>, Map< String, String>, Map< String, String>): void
 
-## ApiException extends Exception (too many ctors; could use a builder) (same as java-native)
+### ApiException extends Exception (too many ctors; could use a builder) (same as java-native)
 * fields
     * <ins>-serialVersionUID: long = 1</ins> (ancestor is Serializable)
     * -code: int
@@ -103,7 +103,7 @@
     * +getResponseHeaders(): HttpHeaders
     * +getResponseBody(): String
 
-## BaseApi (abstract; extended by all *Api classes)
+### BaseApi (abstract; extended by all *Api classes)
 * fields
     * #apiClient: ApiClient
 * methods
@@ -119,7 +119,7 @@
     * +invokeAPI(String, String, Object, TypeReference< T>): T
     * +invokeAPI(String, String, Object, TypeReference< T>, Map< String,String>): T
 
-## Configuration (same as java-native)
+### Configuration (same as java-native)
 * fields
     * <ins>+VERSION: String = "2.0.0"</ins> (final)
     * <ins>-defaultApiClient: ApiClient = new ApiClient</ins>
@@ -127,7 +127,7 @@
     * <ins>+getDefaultApiClient(): ApiClient</ins>
     * <ins>+setDefaultApiClient(ApiClient): void</ins>
 
-## JavaTimeFormatter (not in google-style)
+### JavaTimeFormatter (not in google-style)
 * fields
   * -offsetDateTimeFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME ("2011-12-03T10:15:30+01:00")
 * methods
@@ -136,7 +136,7 @@
   * +parseOffsetDateTime(String): OffsetDateTime
   * +formatOffsetDateTime(OffsetDateTime): String
 
-## Pair (not in google-style) (same as java-native)
+### Pair (not in google-style) (same as java-native)
 * fields
     * -name: String = "" (could be final; only ctor calls set)
     * -value: String = "" (could be final; only ctor calls set)
@@ -148,7 +148,7 @@
     * -setValue(String): void
     * -isValidString(String): boolean
 
-## RFC3339DateFormat extends DateFormat (same as java-native)
+### RFC3339DateFormat extends DateFormat (same as java-native)
 * fields
     * <ins>-serialVersionUID: long = 1</ins> (final) (because ancestor class is Serializable)
     * <ins>-TIMEZONE_Z: TimeZone = TimeZone.getTimeZone("UTC")</ins> (final)
@@ -160,7 +160,7 @@
     * +format(Date, StringBuffer, FieldPosition): StringBuffer
     * +clone(): Object (because ancestor class is Cloneable)
 
-## ServerConfiguration (not in google-style) (same as java-native)
+### ServerConfiguration (not in google-style) (same as java-native)
 * fields (all public non-final!)
     * +URL: String
     * +description: String
@@ -170,7 +170,7 @@
     * +URL(Map< String,String>): String
     * +URL(): String
 
-## ServerVariable (not in google-style) (same as java-native)
+### ServerVariable (not in google-style) (same as java-native)
 * fields (all public non-final!)
     * +description: String
     * +defaultValue: String
@@ -178,7 +178,7 @@
 * methods
     * +ServerVariable(String, String, HashSet< String>)
 
-## StringUtil
+### StringUtil
 * fields
   * **none** 
 * methods
@@ -186,8 +186,8 @@
   * <ins>+join(String[], String): String</ins>
   * <ins>+join(Collection< String>, String): String</ins>
 
-# api-package
-## *Domain*Api extends BaseApi
+## api-package
+### *Domain*Api extends BaseApi
 * fields
     * *none*
 * methods
@@ -197,8 +197,8 @@
     * +*operation*(*operation-input*): Response-Type
     * +*operation*(*operation-input*, additionalHeaders: Map< String,String>): Response-Type
 
-# auth-package (nothing here should be library-specific)
-## ApiKeyAuth implements Authentication
+## auth-package (nothing here should be library-specific)
+### ApiKeyAuth implements Authentication
 * fields
     * -location: String (final) 
     * -paramName: String (final)
@@ -214,13 +214,13 @@
     * +setApiKeyPrefix(String): void
     * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
 
-## Authentication (interface)
+### Authentication (interface)
 * fields
   * *none*
 * methods
     * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
 
-## HttpBasicAuth
+### HttpBasicAuth
 * fields
     * -username: String
     * -password: String
@@ -231,7 +231,7 @@
     * +setPassword(String): void
     * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
 
-## HttpBearerAuth
+### HttpBearerAuth
 * fields
     * -scheme: String (final) (e.g., "Bearer"; why does this even support different schemes?  "Bearer" is in the class name)
     * -tokenSupplier: Supplier< String>
@@ -243,7 +243,7 @@
     * +setBearerToken(Supplier< String>): void
     * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
   
-## OAuth implements Authentication
+### OAuth implements Authentication
 * fields
     * -accessToken: String
 * methods
@@ -251,7 +251,7 @@
   * +setAccessToken(String): void
   * +applyToParams(queryParams: List< Pair>, headerParams: Map< String,String>, cookieParams: Map< String,String>): void
 
-## OAuthFlow (enum) ("OAuth flows that are supported by this client")
+### OAuthFlow (enum) ("OAuth flows that are supported by this client")
 * fields (all final)
   * <ins>ACCESS_CODE</ins>
   * <ins>IMPLICIT</ins>
@@ -260,8 +260,8 @@
 * methods
   * *none*
 
-# model-package
-## *Model-Type* (VERY much like java-native version except in `toUrlQueryString(String)`)
+## model-package
+### *Model-Type* (VERY much like java-native version except in `toUrlQueryString(String)`)
 * fields
     * -field-name: Field-Type
 * methods
