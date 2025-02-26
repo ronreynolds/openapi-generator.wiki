@@ -1,0 +1,171 @@
+(as of 2025-02-26)
+# invoker-package
+## ApiClient extends JavaTimeFormatter
+* fields
+    * <ins>-bodyMethods: List<String> = Arrays.asList("POST", "PUT", "DELETE", "PATCH")</ins> (should be Set; technically ALL methods can have bodies?)
+    * -defaultHeaderMap: Map< String, String>
+    * -defaultCookieMap: Map< String, String>
+    * -basePath: String
+    * #servers: List< ServerConfiguration> (why are these protected?)
+    * #serverIndex: Integer
+    * #serverVariables: Map< String,String>
+    * -debugging: boolean (removes need for request/response interceptors just for logging HTTP traffic?)
+    * -connectionTimeout: int (assuming millis?)
+    * -httpClient: CloseableHttpClient
+    * -objectMapper: ObjectMapper
+    * #tempFolderPath: String
+    * -authentications: Map< String, Authentication>
+    * -lastStatusCodeByThread: Map< Long, Integer> (this is a hand-made ThreadLocal; will leak as threads die)
+    * -lastResponseHeadersByThread: Map< Long, Map< String, List< String>>> (this is a hand-made ThreadLocal; will leak as threads die)
+    * -dateFormat: DateFormat (different from what's inherited from JavaTimeFormatter?)
+* methods
+    * <ins>+buildDefaultDateFormat(): DateFormat</ins> (why?)
+    * +ApiClient()
+    * +ApiClient(CloesableHttpClient)
+    * +getObjectMapper(): ObjectMapper
+    * +setObjectMapper(ObjectMapper): ApiClient
+    * +getHttpClient(): CloseableHttpClient
+    * +setHttpClient(CloseableHttpClient): ApiClient
+    * +getBasePath(): String
+    * +setBasePath(String): ApiClient
+    * +getServers(): List< ServerConfiguration>
+    * +setServers(List< ServerConfiguration>): ApiClient 
+    * +setServerIndex(Integer): ApiClient (why not int?  apparently setting to null causes fallback to basePath)
+    * +getServerVariables(): Map< String, String>
+    * +setServerVariables(Map< String, String>): ApiClient
+    * +getStatusCode(): int (deprecated; no replacement specified) (uses hand-made ThreadLocal map)
+    * +getResponseHeaders(): Map< String, List< String>> (deprecated; no replacement specified) (uses hand-made ThreadLocal map)
+    * +getAuthentications(): Map< String, Authentication>
+    * +getAuthentication(String): Authentication
+    * if `hasHttpBearerMethods`
+      * +setBearerToken(String): ApiClient
+      * +setBearerToken(Supplier< String>): void (odd that it doesn't also return ApiClient)
+    * if `hasHttpBasicMethods`
+      * +setUsername(String): ApiClient
+      * +setPassword(String): ApiClient
+    * if `hasApiKeyMethods`
+      * +setApiKey(String): ApiClient
+      * +setApiKeyPrefix(String): ApiClient
+    * if `hasOAuthMethods`
+      * +setAccessToken(String): ApiClient
+    * +getTempFolderPath(): String
+    * +setTempFolderPath(String): ApiClient
+    * +addDefaultHeader(String, String): ApiClient
+    * +addDefaultCookie(String, String): ApiClient
+    * +isDebugging(): boolean
+    * +setDebugging(boolean): ApiClient
+    * +getConnectTimeout(): int (millis) 
+    * +setConnectTimeout(int): ApiClient
+    * +getDateFormat(): DateFormat
+    * +setDateFormat(DateFormat): ApiClient
+    * +parseDate(String): Date
+    * +formatDate(Date): String
+    * +parameterToString(Object): String (VERY similar to java-native's ApiClient.valueToString but with a few more types)
+    * +parameterToPair(String, Object): List< Pair>
+    * +parameterToPairs(String, String, Collection< ?>): List< Pair>
+    * +isJsonMime(String): boolean
+    * +selectHeaderAccept(String[]): String
+    * +selectHeaderContentType(String[]): String
+    * +escapeString(String): String (just like java-native's ApiClient.urlEncode; just not static)
+    * +serialize(Object, Map< String, Object>, ContentType): HttpEntity
+    * +deserialize(CloseableHttpResponse, TypeReference< T>): T
+    * +getBaseURL(): String (serverIndex validation should be moved to setServerIndex; and/or just set baseURL there)
+    * +invokeAPI(String, String, List< Pair>, List< Pair>, String, Object, Map< String, String>, Map< String, String>, Map< String, Object>, String, String, String[], TypeReference< T>): T (wow)
+    * #transformResponseHeaders(Header[]): Map< String, List< String>> (why protected?)
+    * #prepareDownloadFile(String): File
+    * #isSuccessfulStatus(int): boolean
+    * #isBodyAllowed(String): boolean
+    * #buildCookie(String, String, URI): Cookie
+    * #processResponse(CloseableHttpResponse, TypeReference<T>): T
+    * -getContentType(String): ContentType
+    * -getResponseMimeType(HttpResponse): String
+    * -downloadFileFromResponse(CloseableHttpResponse): File
+    * -buildUrl(String, List< Pair>, List< Pair>, String): String
+    * -updateParamsForAuth(String[], List< Pair>, Map< String, String>, Map< String, String>): void
+
+## ApiException extends Exception (too many ctors; could use a builder) (same as java-native)
+* fields
+    * <ins>-serialVersionUID: long = 1</ins> (ancestor is Serializable)
+    * -code: int
+    * -responseHeaders: HttpHeaders
+    * -responseBody: String
+* methods
+    * +ApiException()
+    * +ApiException(Throwable)
+    * +ApiException(String)
+    * +ApiException(String, Throwable, int, HttpHeaders, String)
+    * +ApiException(String, int, HttpHeaders, String)
+    * +ApiException(String, Throwable, int, HttpHeaders)
+    * +ApiException(int, HttpHeaders, String)
+    * +ApiException(int, String)
+    * +ApiException(int, String, HttpHeaders, String)
+    * +getCode(): int
+    * +getResponseHeaders(): HttpHeaders
+    * +getResponseBody(): String
+
+## Configuration (same as java-native)
+* fields
+    * <ins>+VERSION: String = "2.0.0"</ins> (final)
+    * <ins>-defaultApiClient: ApiClient = new ApiClient</ins>
+* methods
+    * <ins>+getDefaultApiClient(): ApiClient</ins>
+    * <ins>+setDefaultApiClient(ApiClient): void</ins>
+
+## JavaTimeFormatter (not in google-style)
+* fields
+  * -offsetDateTimeFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME ("2011-12-03T10:15:30+01:00")
+* methods
+  * +getOffsetDateTimeFormatter(): DateTimeFormatter
+  * +setOffsetDateTimeFormatter(DateTimeFormatter): void
+  * +parseOffsetDateTime(String): OffsetDateTime
+  * +formatOffsetDateTime(OffsetDateTime): String
+
+## Pair (not in google-style) (same as java-native)
+* fields
+    * -name: String = "" (could be final; only ctor calls set)
+    * -value: String = "" (could be final; only ctor calls set)
+* methods
+    * +Pair(String, String)
+    * +getName(): String
+    * +getValue(): String
+    * -setName(String): void
+    * -setValue(String): void
+    * -isValidString(String): boolean
+
+## RFC3339DateFormat extends DateFormat (same as java-native)
+* fields
+    * <ins>-serialVersionUID: long = 1</ins> (final) (because ancestor class is Serializable)
+    * <ins>-TIMEZONE_Z: TimeZone = TimeZone.getTimeZone("UTC")</ins> (final)
+    * -fmt: StdDateFormat (final)
+* methods
+    * +RFC3339DateFormat()
+    * +parse(String): Date
+    * +parse(String, ParsePosition): Date
+    * +format(Date, StringBuffer, FieldPosition): StringBuffer
+    * +clone(): Object (because ancestor class is Cloneable)
+
+## ServerConfiguration (not in google-style) (same as java-native)
+* fields (all public non-final!)
+    * +URL: String
+    * +description: String
+    * +variables: Map< String, ServerVariable>
+* methods
+    * +ServerConfiguration(String, String, Map< String, ServerVariable>)
+    * +URL(Map< String,String>): String
+    * +URL(): String
+
+## ServerVariable (not in google-style) (same as java-native)
+* fields (all public non-final!)
+    * +description: String
+    * +defaultValue: String
+    * +enumValues: HashSet< String> = null
+* methods
+    * +ServerVariable(String, String, HashSet< String>)
+
+## StringUtil
+* fields
+  * **none** 
+* methods
+  * <ins>+containsIgnoreCase(String[], String): boolean</ins>  
+  * <ins>+join(String[], String): String</ins>
+  * <ins>+join(Collection< String>, String): String</ins>
