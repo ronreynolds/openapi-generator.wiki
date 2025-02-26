@@ -103,6 +103,22 @@
     * +getResponseHeaders(): HttpHeaders
     * +getResponseBody(): String
 
+## BaseApi (abstract; extended by all *Api classes)
+* fields
+    * #apiClient: ApiClient
+* methods
+    * +BaseApi()
+    * +BaseApi(ApiClient)
+    * +getApiClient(): ApiClient
+    * +setApiClient(ApiClient): void
+    * +invokeAPI(String, String): void
+    * +invokeAPI(String, String, Map< String,String>): void
+    * +invokeAPI(String, String, Object): void
+    * +invokeAPI(String, String, Object, Map< String,String>): void
+    * +invokeAPI(String, String, TypeReference< T>): T
+    * +invokeAPI(String, String, Object, TypeReference< T>): T
+    * +invokeAPI(String, String, Object, TypeReference< T>, Map< String,String>): T
+
 ## Configuration (same as java-native)
 * fields
     * <ins>+VERSION: String = "2.0.0"</ins> (final)
@@ -169,3 +185,4 @@
   * <ins>+containsIgnoreCase(String[], String): boolean</ins>  
   * <ins>+join(String[], String): String</ins>
   * <ins>+join(Collection< String>, String): String</ins>
+
