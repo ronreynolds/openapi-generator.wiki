@@ -70,7 +70,7 @@
     * +serialize(Object, Map< String, Object>, ContentType): HttpEntity
     * +deserialize(CloseableHttpResponse, TypeReference< T>): T
     * +getBaseURL(): String (serverIndex validation should be moved to setServerIndex; and/or just set baseURL there)
-    * +invokeAPI(String, String, List< Pair>, List< Pair>, String, Object, Map< String, String>, Map< String, String>, Map< String, Object>, String, String, String[], TypeReference< T>): T (wow)
+    * +invokeAPI(String, String, List< Pair>, List< Pair>, String, Object, Map< String, String>, Map< String, String>, Map< String, Object>, String, String, String[], TypeReference< T>): T (**wow!!**)
     * #transformResponseHeaders(Header[]): Map< String, List< String>> (why protected?)
     * #prepareDownloadFile(String): File
     * #isSuccessfulStatus(int): boolean
