@@ -76,7 +76,7 @@
     * +getHeaders(): Map< String, List< String>> (exposes mutable Map)
     * +getData(): T
 
-### Configuration
+### Configuration [pending enhancements](https://github.com/OpenAPITools/openapi-generator/pull/20738)
 * fields
     * <ins>+VERSION: String = "2.0.0"</ins> (final)
     * <ins>-defaultApiClient: ApiClient = new ApiClient</ins>
